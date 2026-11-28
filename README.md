@@ -1,233 +1,197 @@
-# 🧠 MindMetric --- Mental Tiredness Score Prediction
 
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}An end-to-end machine learning project that estimates a
-mental tiredness score from daily activity, sleep, workload, and
-environmental factors.`</strong>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<a href="https://mental-tiredness-score-prediction-by-ravi.streamlit.app/">`{=html}🚀
-Live Demo`</a>`{=html}  • 
-`<a href="https://github.com/raviguna901/Mental-Tiredness-Score-Prediction">`{=html}💻
-GitHub Repository`</a>`{=html}
-```{=html}
-</p>
-```
+# 🧠 MindMetric — Mental Tiredness Score Prediction
 
-------------------------------------------------------------------------
+**An end-to-end machine learning project that predicts mental tiredness scores using daily activity, sleep, workload, and environmental factors.**
+
+[🚀 Live Demo](https://mental-tiredness-score-prediction-by-ravi.streamlit.app/) | [💻 GitHub Repository](https://github.com/raviguna901/Mental-Tiredness-Score-Prediction)
+
+---
 
 ## 📌 Project Overview
 
-**MindMetric** predicts a numerical `mental_tiredness_score` from 17
-input features covering daily decisions, context switching,
-notifications, screen time, deep work, sleep, health habits, workload,
-mood, work type, and work environment.
+MindMetric is a machine learning regression project designed to estimate a person's mental tiredness score based on daily activities, sleep patterns, health habits, workload, and working environment.
 
-The project was developed in four sprints:
+The project follows an end-to-end machine learning workflow, including:
 
-1.  **Sprint 1 --- Data Understanding & Preprocessing**
-2.  **Sprint 2 --- Model Building & Comparison**
-3.  **Sprint 3 --- Optimization & Final Model**
-4.  **Sprint 4 --- Streamlit Deployment**
+- Data collection and understanding
+- Exploratory Data Analysis (EDA)
+- Data preprocessing
+- Feature engineering
+- Model training and comparison
+- Hyperparameter tuning
+- Model evaluation
+- Streamlit application development
+- Model deployment
 
-The selected model is a **Ridge Regression pipeline**. The deployed
-Streamlit application allows users to enter feature values and receive a
-prediction.
+## 🎯 Project Objectives
 
-> **Disclaimer:** This is an experimental machine learning estimate, not
-> a medical assessment or diagnosis. The score is not a clinical risk
-> category.
+- Predict mental tiredness scores using machine learning.
+- Identify factors associated with mental tiredness.
+- Compare multiple regression algorithms.
+- Optimize model performance.
+- Deploy the final model through an interactive web application.
 
-## 🌐 Live Application
+## 📊 Dataset Information
 
-**[Open
-MindMetric](https://mental-tiredness-score-prediction-by-ravi.streamlit.app/)**
+| Property | Description |
+|---|---|
+| Dataset | Mental Tiredness Score Prediction |
+| Total Records | 15,000 |
+| Total Columns | 18 |
+| Input Features | 17 |
+| Target Variable | mental_tiredness_score |
+| Problem Type | Regression |
 
-## 🎯 Objectives
+### Features
 
--   Explore and understand the dataset.
--   Build preprocessing for numerical and categorical features.
--   Train and compare regression algorithms.
--   Tune hyperparameters and evaluate feature engineering and ensemble
-    approaches.
--   Select and save a final model pipeline.
--   Deploy an interactive prediction application.
+**Daily Activity**
+- `number_of_decisions_made`
+- `context_switch_count`
+- `notifications_received`
+- `screen_time_min`
+- `deep_work_min`
 
-## 📊 Dataset
+**Workload**
+- `task_complexity_avg`
+- `workload_score`
+- `work_type`
 
-  Property         Details
-  ---------------- -------------------------------------------------
-  Dataset file     `mental_tiredness_score_prediction_dataset.csv`
-  Records          15,000
-  Input features   17
-  Target           `mental_tiredness_score`
-  Training set     12,000 (80%)
-  Test set         3,000 (20%)
+**Sleep and Health**
+- `sleep_hours`
+- `deep_sleep_pct`
+- `caffeine_mg`
+- `break_frequency`
+- `hydration_l`
 
-### Feature groups
+**Environment**
+- `noise_level_db`
+- `temperature_c`
+- `work_environment`
 
-  -----------------------------------------------------------------------
-  Group                               Features
-  ----------------------------------- -----------------------------------
-  Daily activity                      `number_of_decisions_made`,
-                                      `context_switch_count`,
-                                      `notifications_received`,
-                                      `screen_time_min`, `deep_work_min`,
-                                      `task_complexity_avg`,
-                                      `caffeine_mg`
+**Other**
+- `mood`
 
-  Sleep and health                    `break_frequency`, `sleep_hours`,
-                                      `deep_sleep_pct`, `hydration_l`
+**Target Variable:** `mental_tiredness_score`
 
-  Work and environment                `noise_level_db`, `temperature_c`,
-                                      `workload_score`
+## 🛠️ Tech Stack
 
-  Categorical                         `mood`, `work_type`,
-                                      `work_environment`
-  -----------------------------------------------------------------------
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Model Serialization | Joblib |
+| Web Application | Streamlit |
+| Development | Jupyter Notebook |
+| Version Control | Git, GitHub |
 
-## 🛠️ Sprint-by-Sprint Development
+---
 
-### Sprint 1 --- Data Understanding & Preprocessing
+# 🚀 Project Development
 
-**Goal:** Understand the dataset and prepare it for machine learning.
+## Sprint 1 — Data Understanding and Preprocessing
 
-**Work completed** - Loaded and inspected the dataset, its shape,
-columns, data types, and descriptive statistics. - Checked missing
-values and duplicate records. - Explored numerical and categorical
-features through EDA. - Separated input features and the target
-variable. - Split data into training and testing sets using an 80:20
-split. - Built a preprocessing pipeline: - `StandardScaler` for
-numerical features. - `OneHotEncoder` for categorical features.
+Completed tasks:
 
-**Deliverable:** Prepared training/testing data and a reusable
-preprocessing pipeline.
+- Dataset loading and inspection
+- Exploratory Data Analysis
+- Missing value analysis
+- Duplicate checking
+- Feature identification
+- Train-test splitting
+- Numerical feature scaling
+- Categorical feature encoding
+- Preprocessing pipeline creation
 
-### Sprint 2 --- Model Building & Comparison
+## Sprint 2 — Model Building and Comparison
 
-**Goal:** Train regression models and compare their performance.
+Multiple regression algorithms were trained and evaluated.
 
-**Models evaluated** - Linear Regression - Ridge Regression - Lasso
-Regression - Support Vector Regression (SVR) - Decision Tree Regressor -
-Random Forest Regressor - Gradient Boosting Regressor
+### Model Performance
 
-**Evaluation metrics:** MAE, RMSE, test R², and cross-validation R².
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| Tuned Ridge Regression | 4.6605 | 5.8577 | 0.7697 |
+| Tuned Lasso Regression | 4.6607 | 5.8579 | 0.7697 |
+| Linear Regression | 4.6606 | 5.8578 | 0.7697 |
+| SVR | 5.0337 | 6.3438 | 0.7300 |
+| Gradient Boosting | 5.2787 | 6.5957 | 0.7081 |
+| Random Forest | 5.6814 | 7.0856 | 0.6631 |
+| Tuned Random Forest | 5.9318 | 7.3913 | 0.6334 |
+| Decision Tree (Depth 5) | 7.7334 | 9.5987 | 0.3817 |
+| Decision Tree | 8.6453 | 10.8553 | 0.2093 |
 
-#### Model comparison
+Ridge Regression achieved the best overall test performance.
 
-  -----------------------------------------------------------------------------
-  Model                   Test MAE      Test RMSE        Test R²          CV R²
-  ----------------- -------------- -------------- -------------- --------------
-  Tuned Ridge              4.66050        5.85774       0.769747       0.759993
-  (`alpha=10`)                                                   
+## Sprint 3 — Optimization and Final Model
 
-  Tuned Lasso              4.66070        5.85785       0.769738       0.759993
-  (`alpha=0.001`)                                                
+Optimization techniques included:
 
-  Linear Regression        4.66064        5.85775       0.769746       0.759991
+- Feature engineering experiments
+- Permutation feature importance
+- Feature selection experiments
+- Hyperparameter tuning
+- Ensemble learning experiments
+- Final model selection
 
-  SVR                      5.03365        6.34377       0.729953       0.725353
+### Hyperparameter Tuning Results
 
-  Gradient Boosting        5.27865        6.59565       0.708083       0.696962
+| Model | Best CV RMSE |
+|---|---:|
+| Ridge Regression | 5.9680 |
+| Gradient Boosting | 6.2894 |
+| Random Forest | 7.1738 |
 
-  Random Forest            5.68141        7.08555       0.663108       0.650876
+### Ensemble Learning Results
 
-  Tuned Random             5.93180        7.39134       0.633402       0.625354
-  Forest                                                         
+| Model | RMSE |
+|---|---:|
+| Voting Regressor | 6.2311 |
+| Stacking Regressor | 5.9691 |
 
-  Decision Tree            7.73344        9.59872       0.381740       0.350436
-  (`max_depth=5`)                                                
+After comparing the results, Ridge Regression was selected as the final model.
 
-  Decision Tree            8.64531       10.85527       0.209275       0.190382
-  (unrestricted)                                                 
-  -----------------------------------------------------------------------------
+### Final Model Performance
 
-**Outcome:** Tuned Ridge Regression achieved the best overall test
-results, with Linear Regression and Lasso performing almost identically.
+| Metric | Score |
+|---|---:|
+| MAE | 4.66 |
+| RMSE | 5.86 |
+| R² Score | 0.7697 |
 
-### Sprint 3 --- Optimization & Final Model
+**Final R² Score: 76.97%**
 
-**Goal:** Optimize the model and select the final estimator.
+The final model is saved as:
 
-**Work completed** - Tested additional engineered features; they did not
-improve cross-validation performance, so the original 17 features were
-retained. - Used permutation importance to assess feature
-contributions. - Tested removing the three weakest features; performance
-worsened, so all 17 features were kept. - Tuned model hyperparameters. -
-Evaluated Voting and Stacking Regressors. - Selected Ridge Regression as
-the final model.
+`models/mental_tiredness_model.pkl`
 
-#### Optimization comparison
+The saved pipeline includes preprocessing and prediction, so the application can accept the original input features directly.
 
-  Approach                   Cross-validation RMSE
-  ------------------------ -----------------------
-  Tuned Ridge Regression                  5.968004
-  Stacking Regressor                      5.969112
-  Gradient Boosting                       6.289361
-  Voting Regressor                        6.231093
-  Random Forest                           7.173845
+## Sprint 4 — Streamlit Application and Deployment
 
-#### Final test-set performance
+Developed an interactive Streamlit application.
 
-  Metric                  Result
-  -------- ---------------------
-  MAE                   **4.66**
-  RMSE                  **5.86**
-  R²         **0.7697 (76.97%)**
+### Application Features
 
-**Final artifact:** `models/mental_tiredness_model.pkl`
+- Interactive input controls
+- Mental tiredness score prediction
+- Prediction result display
+- Input summary
+- Prediction history
+- Prediction history visualization
+- Model information and evaluation metrics
 
-The saved pipeline accepts the original 17 input features and performs
-preprocessing before prediction. The application loads this saved
-pipeline; it does not retrain the model.
+### Live Application
 
-### Sprint 4 --- Streamlit Deployment
+🚀 [Open MindMetric Live Demo](https://mental-tiredness-score-prediction-by-ravi.streamlit.app/)
 
-**Goal:** Build an interactive web interface and publish the model.
+---
 
-**Application features** - Dark-themed MindMetric interface. - Dashboard
-with dataset and model information. - Input controls grouped into: -
-Daily Activity - Sleep & Health - Work Environment - Prediction using
-the saved Ridge Regression pipeline. - Estimated score and input
-summary. - Session-based prediction history with a chart and table. -
-About Model page with model details and evaluation metrics.
+## 📁 Project Structure
 
-**Deployment platform:** Streamlit Community Cloud
-
-**Live URL:**
-https://mental-tiredness-score-prediction-by-ravi.streamlit.app/
-
-**Outcome:** The application is deployed and has been confirmed running
-successfully.
-
-## 🧰 Technology Stack
-
-  Area                Technology
-  ------------------- -------------------------------
-  Language            Python
-  Data analysis       Pandas, NumPy
-  Machine learning    Scikit-learn
-  Preprocessing       StandardScaler, OneHotEncoder
-  Model persistence   Joblib
-  Web application     Streamlit
-  Version control     Git, GitHub
-  Hosting             Streamlit Community Cloud
-
-## 📁 Repository Structure
-
-``` text
+```text
 Mental-Tiredness-Score-Prediction/
-│
-├── app.py
-├── README.md
-├── requirements.txt
-├── LICENSE
 │
 ├── data/
 │   └── mental_tiredness_score_prediction_dataset.csv
@@ -235,132 +199,134 @@ Mental-Tiredness-Score-Prediction/
 ├── models/
 │   └── mental_tiredness_model.pkl
 │
-└── notebooks/
-    └── Mental_Tiredness_Prediction(Sprint-1).ipynb
+├── notebooks/
+│   └── Mental_Tiredness_Prediction(Sprint-1).ipynb
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-The notebook listed here is the Sprint 1 notebook. Add the Sprint 2 and
-Sprint 3 notebooks or training scripts to GitHub if you want the full
-development process to be reproducible from the repository.
+## ⚙️ Installation and Setup
 
-## ⚙️ Run Locally
+### 1. Clone the Repository
 
-### 1. Clone the repository
-
-``` bash
+```bash
 git clone https://github.com/raviguna901/Mental-Tiredness-Score-Prediction.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd Mental-Tiredness-Score-Prediction
 ```
 
-### 2. Create and activate a virtual environment
+### 3. Create a Virtual Environment
+
+```bash
+python3 -m venv .venv
+```
+
+### 4. Activate the Environment
 
 **macOS / Linux**
 
-``` bash
-python3 -m venv .venv
+```bash
 source .venv/bin/activate
 ```
 
 **Windows**
 
-``` bash
-python -m venv .venv
+```bash
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 5. Install Dependencies
 
-``` bash
-python -m pip install --upgrade pip
+```bash
 pip install -r requirements.txt
 ```
 
-### 4. Start the application
+### 6. Run the Streamlit Application
 
-``` bash
+```bash
 streamlit run app.py
 ```
 
-Open the local address printed in the terminal (usually
-`http://localhost:8501`).
+The application will be available at:
 
-### Required files
+`http://localhost:8501`
 
-The application expects the following files relative to the project
-root:
+---
 
-``` text
-models/mental_tiredness_model.pkl
-data/mental_tiredness_score_prediction_dataset.csv
+## 🔄 Machine Learning Workflow
+
+```text
+Dataset
+   |
+   v
+Data Understanding
+   |
+   v
+Exploratory Data Analysis
+   |
+   v
+Data Preprocessing
+   |
+   v
+Train-Test Split
+   |
+   v
+Model Training
+   |
+   v
+Model Comparison
+   |
+   v
+Hyperparameter Tuning
+   |
+   v
+Final Model Selection
+   |
+   v
+Model Serialization
+   |
+   v
+Streamlit Application
+   |
+   v
+Deployment
 ```
 
-Both must be present for the app to load correctly.
+## 📈 Future Improvements
 
-## 🔄 Prediction Workflow
+The following MLOps improvements are planned:
 
-``` text
-User enters 17 feature values
-              |
-              v
-       Streamlit interface
-              |
-              v
-        Input DataFrame
-              |
-              v
-  Saved preprocessing pipeline
-  (StandardScaler + OneHotEncoder)
-              |
-              v
-       Ridge Regression
-              |
-              v
-    Predicted tiredness score
-              |
-              v
-  Result, input summary and history
-```
+- [ ] MLflow — Experiment Tracking
+- [ ] DVC — Data and Model Versioning
+- [ ] Docker — Application Containerization
+- [ ] GitHub Actions — CI/CD Automation
+- [ ] Evidently AI — Model Monitoring and Data Drift Detection
+- [ ] Model Retraining Pipeline
 
-## 🔭 Future MLOps Roadmap
+*These are planned improvements, not yet completed project components.*
 
-The following are **planned improvements**, not completed features:
-
-  -----------------------------------------------------------------------
-  Planned component       Purpose                 Status
-  ----------------------- ----------------------- -----------------------
-  MLflow                  Track experiments,      Planned
-                          parameters, metrics,    
-                          and artifacts           
-
-  DVC                     Version datasets and    Planned
-                          make training pipelines 
-                          reproducible            
-
-  Docker                  Package the application Planned
-                          and dependencies        
-
-  GitHub Actions          Automate tests and      Planned
-                          CI/CD workflows         
-
-  Model monitoring        Monitor data and        Planned
-                          prediction drift        
-  -----------------------------------------------------------------------
+---
 
 ## 👨‍💻 Author
 
 **Ravi Kiran Gandupalli**
 
--   GitHub: [raviguna901](https://github.com/raviguna901)
--   LinkedIn: [Ravi Kiran
-    Gandupalli](https://www.linkedin.com/in/ravi-kiran-gandupalli-56482b291/)
+B.Tech — Computer Science and Engineering (Data Science)
 
-------------------------------------------------------------------------
+- GitHub: [raviguna901](https://github.com/raviguna901)
+- LinkedIn: [Ravi Kiran Gandupalli](https://www.linkedin.com/in/ravi-kiran-gandupalli-56482b291/)
 
-```{=html}
-<p align="center">
-```
-Built as an end-to-end machine learning project --- from data
-understanding to deployment.
-```{=html}
-</p>
-```
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a star!
+
+**Built with Python, Machine Learning, and Streamlit.**
