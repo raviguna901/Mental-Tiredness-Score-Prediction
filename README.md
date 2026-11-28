@@ -53,20 +53,20 @@ flowchart TD
     D --> E[Hyperparameter Optimization]
     E --> F[Best Model - Ridge Regression]
     F --> G[Model Evaluation]
-    G --> H[Model Serialization - model.pkl]
+    G --> H[Streamlit Artifact - mental_tiredness_model.pkl]
+    G --> H2[Gradio Artifact - model.pkl]
 
     D --> I[MLflow Experiment Tracking]
     F --> J[MLflow Model Registry]
 
     A --> K[DVC Data Versioning]
 
-    H --> L[Application Layer]
-    L --> M[Streamlit Application]
-    L --> N[Gradio Application]
-    N --> O[Hugging Face Spaces]
-
-    H --> P[Docker]
+    H --> M[Streamlit Application]
+    M --> P[Docker Image - Streamlit]
     P --> Q[Docker Hub]
+
+    H2 --> N[Gradio Application]
+    N --> O[Hugging Face Spaces]
 
     K --> R[GitHub Actions]
     H --> R
@@ -255,7 +255,7 @@ The saved pipeline includes both preprocessing and the trained Ridge Regression 
 
 ### Step 1. Streamlit Application
 
-Developed an interactive Streamlit application to connect the machine learning model with a user-facing interface.
+Developed an interactive Streamlit application (`streamlit_app.py`) to connect the machine learning model with a user-facing interface. This is the original college-project interface and is also the application packaged by the Dockerfile.
 
 Application functionality included:
 
@@ -279,9 +279,13 @@ The workflow:
 4. Ridge Regression generates the prediction.
 5. The application displays the predicted score.
 
-### Step 3. Model Explainability
+### Step 3. Gradio Application
 
-Added feature contribution explanations to the current Gradio application.
+Created a separate Gradio application (`app.py`) and deployed it to Hugging Face Spaces. It uses the exported `model.pkl` artifact, while the Streamlit application uses `models/mental_tiredness_model.pkl`.
+
+### Step 4. Model Explainability
+
+Added feature contribution explanations to the deployed Gradio application.
 
 These contributions show how individual model inputs influence the predicted score.
 
@@ -292,7 +296,7 @@ They represent model behavior, not proof of causation.
 - Interactive application
 - Model integration
 - Prediction interface
-- Prediction history and visualization in the Streamlit version
+- Prediction history and visualization in the Streamlit version (session-scoped)
 - Feature contribution explanations in the Gradio version
 
 ---
@@ -343,15 +347,19 @@ The GitHub Actions pipeline builds and publishes images for:
 - `linux/amd64`
 - `linux/arm64`
 
+The current root `Dockerfile` builds the **Streamlit** application from `streamlit_app.py`, copies `models/` and `data/`, and exposes container port `8501`.
+
 Example commands:
 
 ```bash
-docker build -t mindmetric-app .
+docker build -t raviguna901/mindmetric-app:v4 .
 
-docker run -p 8501:8501 mindmetric-app
+docker run -d --name mindmetric-streamlit -p 8501:8501 raviguna901/mindmetric-app:v4
 ```
 
-The port and startup command should match the selected application image.
+If host port `8501` is already occupied, use another host port, for example `-p 8502:8501`, or let Docker choose one with `-P` and inspect it using `docker port mindmetric-streamlit 8501`.
+
+The Gradio application is deployed separately on Hugging Face Spaces; it is not the entry point used by this Dockerfile.
 
 ---
 
@@ -459,19 +467,13 @@ Used DVC to manage the dataset separately from the Git repository.
 - Helps reproduce model experiments.
 - Allows CI workflows to retrieve the required dataset.
 
-## 6.3 Prediction Logging
+## 6.3 Prediction History and Logging
 
-Implemented prediction logging in the application.
+The Streamlit application maintains prediction history in `st.session_state`. This history is available during the current session and is cleared when that session is reset; it is not persistent production logging.
 
-Each successful prediction records:
+The current Gradio source contains a CSV logging helper, but the prediction function must call that helper for records to be written. Therefore, CSV prediction logging should not be considered verified until that integration is enabled and tested.
 
-- Input feature values
-- Predicted mental tiredness score
-- Prediction timestamp
-
-These records provide a basis for future production monitoring and data drift analysis.
-
-Note: Persistent storage must be configured separately for logs collected inside a hosted application.
+Persistent storage must also be configured separately for logs collected inside a hosted application. The project does not currently claim persistent production logging or completed production drift monitoring.
 
 ---
 
@@ -516,7 +518,7 @@ The tests validate:
 
 ### Verified CI/CD results
 
-**Latest successful workflow:** Add pyarrow dependency for model loading.
+**Latest successful workflow verified:** `Restore Streamlit app and configure Docker deployment` (MindMetric CI/CD workflow run #11, on `main`).
 
 | Pipeline stage | Result |
 |---|---|
@@ -562,8 +564,10 @@ The pipeline successfully built and published multi-platform Docker images.
 |---|---|
 | `data/` | Dataset and DVC-tracked data |
 | `notebooks/` | Sprint-based experimentation |
-| `app.py` | Application entry point |
-| `model.pkl` | Serialized fitted model pipeline |
+| `app.py` | Gradio application entry point |
+| `streamlit_app.py` | Streamlit college-project application and Docker entry point |
+| `model.pkl` | Serialized fitted pipeline used by Gradio |
+| `models/mental_tiredness_model.pkl` | Serialized model used by Streamlit |
 | `tests/test_model.py` | Automated model tests |
 | `monitoring/` | Prediction monitoring and drift scripts |
 | `.github/workflows/ci-cd.yml` | GitHub Actions workflow |
@@ -609,7 +613,17 @@ Run automated tests:
 python -m pytest tests/test_model.py -v
 ```
 
-Run the application using the entry point configured in `app.py`.
+Run either application separately:
+
+```bash
+# Streamlit college-project application
+streamlit run streamlit_app.py
+
+# Gradio application
+python app.py
+```
+
+The root Dockerfile is configured for the Streamlit application. The Gradio application is deployed separately on Hugging Face Spaces.
 
 ---
 
@@ -619,9 +633,9 @@ Run the application using the entry point configured in `app.py`.
 - Compared multiple machine learning algorithms.
 - Selected Ridge Regression with alpha = 10.
 - Achieved an R² score of approximately 0.77.
-- Built interactive prediction applications.
-- Deployed the current Gradio application on Hugging Face Spaces.
-- Containerized the application using Docker.
+- Built separate Streamlit and Gradio prediction applications.
+- Deployed the Gradio application on Hugging Face Spaces.
+- Containerized the Streamlit application using Docker and published the image to Docker Hub.
 - Implemented MLflow experiment tracking and model registration.
 - Implemented DVC dataset versioning and retrieval.
 - Automated model validation using pytest.
