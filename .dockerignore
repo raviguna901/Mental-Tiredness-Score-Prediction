@@ -1,0 +1,9 @@
+.venv/
+.mlflow_env/
+.git/
+.dvc/cache/
+__pycache__/
+.ipynb_checkpoints/
+mlartifacts/
+mlflow.db
+*.ipynb
