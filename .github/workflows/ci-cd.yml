@@ -22,10 +22,11 @@ jobs:
       - name: Validate Python application
         run: python -m compileall -q app.py
 
-      - name: Install DVC and compatible OpenSSL
+      - name: Install DVC with compatible dependencies
         run: |
           pip install "dvc[gdrive]==3.67.1"
-          pip install --upgrade "pyOpenSSL>=26.0.0"
+          pip install "pyOpenSSL==24.2.1" "cryptography<44"
+          python -c "from OpenSSL import crypto; assert hasattr(crypto, 'sign'); print('OpenSSL compatibility OK')"
 
       - name: Pull dataset from DVC
         env:
