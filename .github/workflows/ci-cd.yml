@@ -21,6 +21,14 @@ jobs:
       - name: Validate Python application
         run: python -m compileall -q app.py
 
+              - name: Install DVC
+        run: pip install "dvc[gdrive]==3.67.1"
+
+      - name: Pull dataset from DVC
+        env:
+          GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
+        run: dvc pull
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
