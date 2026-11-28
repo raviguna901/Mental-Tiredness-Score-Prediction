@@ -19,9 +19,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Validate Python application
-        run: python -m compileall -q app.py
-
       - name: Install DVC with compatible dependencies
         run: |
           pip install "dvc[gdrive]==3.67.1"
@@ -32,6 +29,15 @@ jobs:
         env:
           GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
         run: dvc pull
+
+      - name: Install application and test dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate Python application
+        run: python -m compileall -q app.py
+
+      - name: Run model tests
+        run: python -m pytest tests/test_model.py -v
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
