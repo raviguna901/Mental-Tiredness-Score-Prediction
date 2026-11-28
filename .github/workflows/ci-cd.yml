@@ -1,3 +1,4 @@
+
 name: MindMetric CI/CD
 
 on:
@@ -16,12 +17,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.15'
+          python-version: '3.12'
 
       - name: Validate Python application
         run: python -m compileall -q app.py
 
-              - name: Install DVC
+      - name: Install DVC
         run: pip install "dvc[gdrive]==3.67.1"
 
       - name: Pull dataset from DVC
