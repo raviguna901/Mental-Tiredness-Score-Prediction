@@ -1,332 +1,657 @@
-
 # 🧠 MindMetric — Mental Tiredness Score Prediction
 
-**An end-to-end machine learning project that predicts mental tiredness scores using daily activity, sleep, workload, and environmental factors.**
+### An End-to-End Machine Learning & MLOps Project
 
-[🚀 Live Demo](https://mental-tiredness-score-prediction-by-ravi.streamlit.app/) | [💻 GitHub Repository](https://github.com/raviguna901/Mental-Tiredness-Score-Prediction)
+**Predicting mental tiredness through behavioral, productivity, lifestyle, and environmental indicators.**
 
----
+[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange?logo=scikitlearn)](https://scikit-learn.org/)
+[![MLflow](https://img.shields.io/badge/MLflow-Experiment%20Tracking-blue?logo=mlflow)](https://mlflow.org/)
+[![DVC](https://img.shields.io/badge/DVC-Data%20Versioning-945DD6)](https://dvc.org/)
+[![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)](https://www.docker.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions)](https://github.com/features/actions)
 
-## 📌 Project Overview
+**Live Application:** https://ravikira901-mindmetric.hf.space/
 
-MindMetric is a machine learning regression project designed to estimate a person's mental tiredness score based on daily activities, sleep patterns, health habits, workload, and working environment.
-
-The project follows an end-to-end machine learning workflow, including:
-
-- Data collection and understanding
-- Exploratory Data Analysis (EDA)
-- Data preprocessing
-- Feature engineering
-- Model training and comparison
-- Hyperparameter tuning
-- Model evaluation
-- Streamlit application development
-- Model deployment
-
-## 🎯 Project Objectives
-
-- Predict mental tiredness scores using machine learning.
-- Identify factors associated with mental tiredness.
-- Compare multiple regression algorithms.
-- Optimize model performance.
-- Deploy the final model through an interactive web application.
-
-## 📊 Dataset Information
-
-| Property | Description |
-|---|---|
-| Dataset | Mental Tiredness Score Prediction |
-| Total Records | 15,000 |
-| Total Columns | 18 |
-| Input Features | 17 |
-| Target Variable | mental_tiredness_score |
-| Problem Type | Regression |
-
-### Features
-
-**Daily Activity**
-- `number_of_decisions_made`
-- `context_switch_count`
-- `notifications_received`
-- `screen_time_min`
-- `deep_work_min`
-
-**Workload**
-- `task_complexity_avg`
-- `workload_score`
-- `work_type`
-
-**Sleep and Health**
-- `sleep_hours`
-- `deep_sleep_pct`
-- `caffeine_mg`
-- `break_frequency`
-- `hydration_l`
-
-**Environment**
-- `noise_level_db`
-- `temperature_c`
-- `work_environment`
-
-**Other**
-- `mood`
-
-**Target Variable:** `mental_tiredness_score`
-
-## 🛠️ Tech Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Model Serialization | Joblib |
-| Web Application | Streamlit |
-| Development | Jupyter Notebook |
-| Version Control | Git, GitHub |
+**GitHub Repository:** https://github.com/raviguna901/Mental-Tiredness-Score-Prediction
 
 ---
 
-# 🚀 Project Development
+## 📌 1. Project Overview
 
-## Sprint 1 — Data Understanding and Preprocessing
+Mental tiredness can be influenced by several factors, including workload, sleep quality, continuous screen exposure, frequent interruptions, decision-making, and environmental conditions.
 
-Completed tasks:
+MindMetric is an end-to-end machine learning project developed to predict a numerical mental tiredness score using these factors.
 
-- Dataset loading and inspection
+The project goes beyond training a machine learning model. It covers the complete machine learning lifecycle:
+
+- Data understanding and preprocessing
 - Exploratory Data Analysis
-- Missing value analysis
-- Duplicate checking
+- Model development and comparison
+- Hyperparameter optimization
+- Model evaluation and selection
+- Interactive application development
+- Docker containerization
+- Cloud deployment
+- Experiment tracking and model management
+- Dataset versioning
+- Automated testing and CI/CD
+
+**Objective:** Build a reproducible, deployable, and maintainable machine learning application.
+
+> Note: MindMetric is an experimental predictive application, not a medical or psychological diagnostic system.
+
+---
+
+## 🏗️ 2. Project Architecture
+
+```mermaid
+flowchart TD
+    A[Dataset - 15,000 Records] --> B[Data Understanding & EDA]
+    B --> C[Preprocessing Pipeline]
+    C --> D[Model Training & Comparison]
+    D --> E[Hyperparameter Optimization]
+    E --> F[Best Model - Ridge Regression]
+    F --> G[Model Evaluation]
+    G --> H[Model Serialization - model.pkl]
+
+    D --> I[MLflow Experiment Tracking]
+    F --> J[MLflow Model Registry]
+
+    A --> K[DVC Data Versioning]
+
+    H --> L[Application Layer]
+    L --> M[Streamlit Application]
+    L --> N[Gradio Application]
+    N --> O[Hugging Face Spaces]
+
+    H --> P[Docker]
+    P --> Q[Docker Hub]
+
+    K --> R[GitHub Actions]
+    H --> R
+    R --> S[Automated Model Tests]
+    S --> T[Docker Build & Push]
+```
+
+---
+
+# 🚀 3. Project Development — Four Sprints
+
+## Sprint 1 — Data Understanding & Preprocessing
+
+**Goal:** Understand the dataset, identify relevant features, and prepare clean data for machine learning.
+
+### Step 1. Dataset Collection
+
+Worked with the Mental Tiredness Score Prediction dataset.
+
+| Dataset property | Value |
+|---|---:|
+| Total records | 15,000 |
+| Total columns | 18 |
+| Input features | 17 |
+| Target variable | 1 |
+| Numerical features | 14 |
+| Categorical features | 3 |
+
+Target variable: `mental_tiredness_score`
+
+### Step 2. Exploratory Data Analysis
+
+Performed data exploration to understand:
+
+- Dataset structure and data types
+- Numerical feature distributions
+- Categorical feature distributions
+- Target variable distribution
+- Relationships between input features and target
+- Correlations between numerical variables
+
+### Step 3. Data Preprocessing
+
+Applied the following preprocessing operations:
+
+- Identified numerical and categorical columns.
+- Used `StandardScaler` for numerical features.
+- Used `OneHotEncoder` for categorical features.
+- Used `ColumnTransformer` to combine preprocessing operations.
+- Used `handle_unknown='ignore'` for unseen categorical values.
+
+### Step 4. Train-Test Split
+
+Split the dataset into training and testing sets.
+
+| Dataset | Records |
+|---|---:|
+| Training data | 12,000 |
+| Testing data | 3,000 |
+| Split ratio | 80:20 |
+
+Used `random_state=42` for reproducibility.
+
+### Sprint 1 Deliverables
+
+- Dataset inspection and EDA
 - Feature identification
-- Train-test splitting
-- Numerical feature scaling
-- Categorical feature encoding
-- Preprocessing pipeline creation
+- Numerical and categorical preprocessing
+- Training and testing datasets
+- Reusable preprocessing pipeline
 
-## Sprint 2 — Model Building and Comparison
+---
 
-Multiple regression algorithms were trained and evaluated.
+## Sprint 2 — Model Building & Evaluation
 
-### Model Performance
+**Goal:** Train different machine learning algorithms and identify a suitable baseline model.
 
-| Model | Test MAE | Test RMSE | Test R² |
-|---|---:|---:|---:|
-| Tuned Ridge Regression | 4.6605 | 5.8577 | 0.7697 |
-| Tuned Lasso Regression | 4.6607 | 5.8579 | 0.7697 |
-| Linear Regression | 4.6606 | 5.8578 | 0.7697 |
-| SVR | 5.0337 | 6.3438 | 0.7300 |
-| Gradient Boosting | 5.2787 | 6.5957 | 0.7081 |
-| Random Forest | 5.6814 | 7.0856 | 0.6631 |
-| Tuned Random Forest | 5.9318 | 7.3913 | 0.6334 |
-| Decision Tree (Depth 5) | 7.7334 | 9.5987 | 0.3817 |
-| Decision Tree | 8.6453 | 10.8553 | 0.2093 |
+### Step 1. Model Development
 
-Ridge Regression achieved the best overall test performance.
+Implemented and evaluated multiple regression algorithms:
 
-## Sprint 3 — Optimization and Final Model
+| Algorithm | Purpose |
+|---|---|
+| Linear Regression | Baseline regression |
+| Ridge Regression | L2 regularization |
+| Lasso Regression | L1 regularization |
+| Decision Tree Regressor | Non-linear relationships |
+| Random Forest Regressor | Ensemble learning |
+| Gradient Boosting Regressor | Sequential boosting |
+| Support Vector Regression | Kernel-based regression |
+| XGBoost Regressor | Gradient-boosted trees |
 
-Optimization techniques included:
+### Step 2. Pipeline Development
 
-- Feature engineering experiments
-- Permutation feature importance
-- Feature selection experiments
-- Hyperparameter tuning
-- Ensemble learning experiments
-- Final model selection
+Combined preprocessing and regression into a single Scikit-learn pipeline.
 
-### Hyperparameter Tuning Results
+This ensures that the same transformations are applied consistently during training and prediction.
 
-| Model | Best CV RMSE |
-|---|---:|
-| Ridge Regression | 5.9680 |
-| Gradient Boosting | 6.2894 |
-| Random Forest | 7.1738 |
+### Step 3. Model Evaluation
 
-### Ensemble Learning Results
+Evaluated the models using:
 
-| Model | RMSE |
-|---|---:|
-| Voting Regressor | 6.2311 |
-| Stacking Regressor | 5.9691 |
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
 
-After comparing the results, Ridge Regression was selected as the final model.
+These metrics helped compare prediction errors and model performance.
 
-### Final Model Performance
+### Sprint 2 Deliverables
 
-| Metric | Score |
+- Multiple trained regression models
+- Reusable ML pipelines
+- Model comparison
+- Evaluation using regression metrics
+
+---
+
+## Sprint 3 — Model Optimization & Final Model Selection
+
+**Goal:** Improve model performance and select the final model based on evaluation results.
+
+### Step 1. Regularization
+
+Explored Ridge and Lasso regression to understand how regularization controls model complexity.
+
+Ridge Regression uses L2 regularization:
+
+\[
+J(\beta)=MSE+\alpha\sum_{j=1}^{n}\beta_j^2
+\]
+
+The regularization parameter `alpha` controls the strength of the penalty.
+
+### Step 2. Hyperparameter Optimization
+
+Experimented with model parameters to improve generalization.
+
+Optimization work included:
+
+- Ridge alpha tuning
+- Random Forest hyperparameter tuning
+- XGBoost parameter tuning
+- Comparison of optimized models
+
+### Step 3. Final Model Selection
+
+Selected **Ridge Regression with alpha = 10** based on held-out test performance.
+
+### Step 4. Final Model Performance
+
+| Evaluation metric | Score |
 |---|---:|
 | MAE | 4.66 |
 | RMSE | 5.86 |
 | R² Score | 0.7697 |
+| Cross-validation RMSE | 5.97 |
 
-**Final R² Score: 76.97%**
+### Understanding the results
 
-The final model is saved as:
+- MAE of 4.66 means the average absolute prediction error is approximately 4.66 score units.
+- RMSE of 5.86 indicates the model's error while penalizing larger errors more heavily.
+- R² of approximately 0.77 indicates that the model explains around 77% of the target variance on the test set.
 
-`models/mental_tiredness_model.pkl`
+### Step 5. Model Serialization
 
-The saved pipeline includes preprocessing and prediction, so the application can accept the original input features directly.
+Saved the complete fitted preprocessing and regression pipeline using Joblib.
 
-## Sprint 4 — Streamlit Application and Deployment
+Artifact:
 
-Developed an interactive Streamlit application.
+`model.pkl`
 
-### Application Features
+The saved pipeline includes both preprocessing and the trained Ridge Regression estimator.
 
-- Interactive input controls
-- Mental tiredness score prediction
-- Prediction result display
-- Input summary
-- Prediction history
-- Prediction history visualization
-- Model information and evaluation metrics
+### Sprint 3 Deliverables
 
-### Live Application
-
-🚀 [Open MindMetric Live Demo](https://mental-tiredness-score-prediction-by-ravi.streamlit.app/)
+- Hyperparameter experiments
+- Model comparison and final selection
+- Final evaluation metrics
+- Serialized machine learning pipeline
 
 ---
 
-## 📁 Project Structure
+## Sprint 4 — Application Development & Deployment
+
+**Goal:** Convert the trained model into an interactive application that users can access.
+
+### Step 1. Streamlit Application
+
+Developed an interactive Streamlit application to connect the machine learning model with a user-facing interface.
+
+Application functionality included:
+
+- Input collection for model features
+- Mental tiredness score prediction
+- Prediction history
+- Visual representation of predictions
+- Model performance information
+
+The application loads the trained model and uses the complete preprocessing pipeline to generate predictions.
+
+### Step 2. Application Integration
+
+Integrated the model with the application layer.
+
+The workflow:
+
+1. User enters the input values.
+2. Application collects the 17 features.
+3. The saved pipeline preprocesses the input.
+4. Ridge Regression generates the prediction.
+5. The application displays the predicted score.
+
+### Step 3. Model Explainability
+
+Added feature contribution explanations to the current Gradio application.
+
+These contributions show how individual model inputs influence the predicted score.
+
+They represent model behavior, not proof of causation.
+
+### Sprint 4 Deliverables
+
+- Interactive application
+- Model integration
+- Prediction interface
+- Prediction history and visualization in the Streamlit version
+- Feature contribution explanations in the Gradio version
+
+---
+
+# 🐳 4. Docker — Application Containerization
+
+**Objective:** Package the application and its dependencies into a portable container.
+
+### Implementation
+
+1. Created a Dockerfile.
+2. Selected a Python base image.
+3. Configured the application working directory.
+4. Installed dependencies from `requirements.txt`.
+5. Copied the application and required model artifacts.
+6. Exposed the application port.
+7. Configured the container startup command.
+
+### Docker workflow
 
 ```text
-Mental-Tiredness-Score-Prediction/
-│
-├── data/
-│   └── mental_tiredness_score_prediction_dataset.csv
-│
-├── models/
-│   └── mental_tiredness_model.pkl
-│
-├── notebooks/
-│   └── Mental_Tiredness_Prediction(Sprint-1).ipynb
-│
-├── app.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+Application Source Code
+        |
+        v
+     Dockerfile
+        |
+        v
+    Docker Build
+        |
+        v
+   Docker Image
+        |
+        v
+   Docker Container
+        |
+        v
+   Running Application
 ```
 
-## ⚙️ Installation and Setup
+### Docker Hub
 
-### 1. Clone the Repository
+Published the project image:
+
+**Repository:** https://hub.docker.com/r/raviguna901/mindmetric-app
+
+The GitHub Actions pipeline builds and publishes images for:
+
+- `linux/amd64`
+- `linux/arm64`
+
+Example commands:
+
+```bash
+docker build -t mindmetric-app .
+
+docker run -p 8501:8501 mindmetric-app
+```
+
+The port and startup command should match the selected application image.
+
+---
+
+# 🤗 5. Hugging Face Spaces — Cloud Deployment
+
+**Objective:** Make the MindMetric application accessible through a public web interface.
+
+Deployed the current Gradio application using Hugging Face Spaces.
+
+**Live Demo:** https://ravikira901-mindmetric.hf.space/
+
+### Deployment workflow
+
+1. Created a Hugging Face Space.
+2. Selected Gradio as the application SDK.
+3. Prepared the application file.
+4. Exported the trained model as `model.pkl`.
+5. Added the required dependencies.
+6. Uploaded the application and model.
+7. Verified the hosted application.
+
+### Current application capabilities
+
+- Collects 17 input features.
+- Generates mental tiredness predictions.
+- Displays prediction results.
+- Provides feature contribution explanations.
+- Logs successful predictions to a CSV file.
+
+The current Hugging Face deployment uses a bundled model artifact. It does not depend on the local MLflow tracking server.
+
+---
+
+# ⚙️ 6. MLOps — Managing the Machine Learning Lifecycle
+
+**Objective:** Introduce reproducibility, experiment tracking, model management, data versioning, and automated validation.
+
+## 6.1 MLflow — Experiment Tracking
+
+Integrated MLflow to track machine learning experiments.
+
+### What was implemented?
+
+- Created the `MindMetric-Ridge-Experiments` experiment.
+- Logged model parameters.
+- Logged evaluation metrics.
+- Compared experiment runs.
+- Tracked Ridge Regression experiments.
+- Tracked XGBoost experiments.
+- Registered the selected Ridge model.
+
+### MLflow Model Registry
+
+Registered the model under:
+
+`MindMetric-Ridge-Model`
+
+Created the alias:
+
+`champion`
+
+This provides a consistent reference to the selected model version.
+
+### MLflow workflow
+
+```text
+Model Training
+      |
+      v
+MLflow Experiment
+      |
+      v
+Parameter & Metric Logging
+      |
+      v
+Experiment Comparison
+      |
+      v
+Model Registration
+      |
+      v
+Champion Alias
+```
+
+**Tracking UI:** `http://127.0.0.1:5001`
+
+The MLflow tracking server used for this project is local. The Hugging Face application loads the exported model artifact separately.
+
+## 6.2 DVC — Data Version Control
+
+Used DVC to manage the dataset separately from the Git repository.
+
+### Implementation
+
+1. Initialized DVC in the project.
+2. Added the dataset to DVC tracking.
+3. Generated the `.dvc` metadata file.
+4. Configured remote storage using Google Drive.
+5. Integrated DVC data retrieval into GitHub Actions.
+
+### Why DVC?
+
+- Tracks dataset versions.
+- Keeps large datasets outside normal Git tracking.
+- Helps reproduce model experiments.
+- Allows CI workflows to retrieve the required dataset.
+
+## 6.3 Prediction Logging
+
+Implemented prediction logging in the application.
+
+Each successful prediction records:
+
+- Input feature values
+- Predicted mental tiredness score
+- Prediction timestamp
+
+These records provide a basis for future production monitoring and data drift analysis.
+
+Note: Persistent storage must be configured separately for logs collected inside a hosted application.
+
+---
+
+# 🔄 7. GitHub Actions — CI/CD Automation
+
+**Objective:** Automate application validation, model testing, and Docker image publishing.
+
+Created a GitHub Actions workflow:
+
+`.github/workflows/ci-cd.yml`
+
+### Pipeline execution
+
+```mermaid
+flowchart TD
+    A[Push to Main Branch] --> B[Checkout Repository]
+    B --> C[Set Up Python 3.12]
+    C --> D[Install DVC]
+    D --> E[Pull Dataset]
+    E --> F[Install Dependencies]
+    F --> G[Validate Python Application]
+    G --> H[Run Model Tests]
+    H --> I{Tests Passed?}
+    I -->|Yes| J[Set Up Docker Buildx]
+    I -->|No| K[Stop Workflow]
+    J --> L[Login to Docker Hub]
+    L --> M[Build Docker Images]
+    M --> N[Push Images to Docker Hub]
+```
+
+### Automated model testing
+
+Created `tests/test_model.py`.
+
+The tests validate:
+
+1. Model artifact exists.
+2. Model loads successfully.
+3. Model has the expected 17 input features.
+4. Prediction returns a valid numerical value.
+5. Model accepts valid categorical inputs.
+
+### Verified CI/CD results
+
+**Latest successful workflow:** Add pyarrow dependency for model loading.
+
+| Pipeline stage | Result |
+|---|---|
+| Python validation | Passed |
+| Model loading | Passed |
+| Feature validation | Passed |
+| Prediction validation | Passed |
+| Categorical input validation | Passed |
+| Docker Buildx setup | Passed |
+| Docker Hub authentication | Passed |
+| Docker build and push | Passed |
+
+**Automated tests: 5/5 passed.**
+
+The pipeline successfully built and published multi-platform Docker images.
+
+---
+
+# 🧰 8. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn, XGBoost |
+| Preprocessing | StandardScaler, OneHotEncoder, ColumnTransformer |
+| Experiment Tracking | MLflow |
+| Data Versioning | DVC |
+| Application | Streamlit, Gradio |
+| Deployment | Hugging Face Spaces |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
+| Model Storage | Joblib |
+| Remote Data Storage | Google Drive |
+| Container Registry | Docker Hub |
+
+---
+
+# 📁 9. Important Project Artifacts
+
+| File / Directory | Purpose |
+|---|---|
+| `data/` | Dataset and DVC-tracked data |
+| `notebooks/` | Sprint-based experimentation |
+| `app.py` | Application entry point |
+| `model.pkl` | Serialized fitted model pipeline |
+| `tests/test_model.py` | Automated model tests |
+| `monitoring/` | Prediction monitoring and drift scripts |
+| `.github/workflows/ci-cd.yml` | GitHub Actions workflow |
+| `requirements.txt` | Python dependencies |
+| `Dockerfile` | Container build instructions |
+| `.dvc/` | DVC configuration and metadata |
+
+---
+
+# ▶️ 10. Run the Project Locally
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/raviguna901/Mental-Tiredness-Score-Prediction.git
-```
 
-### 2. Navigate to the Project Directory
-
-```bash
 cd Mental-Tiredness-Score-Prediction
 ```
 
-### 3. Create a Virtual Environment
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
-```
 
-### 4. Activate the Environment
-
-**macOS / Linux**
-
-```bash
 source .venv/bin/activate
 ```
 
-**Windows**
-
-```bash
-.venv\Scripts\activate
-```
-
-### 5. Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Streamlit Application
+If the dataset is required, retrieve it using DVC:
 
 ```bash
-streamlit run app.py
+dvc pull
 ```
 
-The application will be available at:
+Run automated tests:
 
-`http://localhost:8501`
+```bash
+python -m pytest tests/test_model.py -v
+```
+
+Run the application using the entry point configured in `app.py`.
 
 ---
 
-## 🔄 Machine Learning Workflow
+# 📊 11. Key Project Achievements
 
-```text
-Dataset
-   |
-   v
-Data Understanding
-   |
-   v
-Exploratory Data Analysis
-   |
-   v
-Data Preprocessing
-   |
-   v
-Train-Test Split
-   |
-   v
-Model Training
-   |
-   v
-Model Comparison
-   |
-   v
-Hyperparameter Tuning
-   |
-   v
-Final Model Selection
-   |
-   v
-Model Serialization
-   |
-   v
-Streamlit Application
-   |
-   v
-Deployment
-```
-
-## 📈 Future Improvements
-
-The following MLOps improvements are planned:
-
-- [ ] MLflow — Experiment Tracking
-- [ ] DVC — Data and Model Versioning
-- [ ] Docker — Application Containerization
-- [ ] GitHub Actions — CI/CD Automation
-- [ ] Evidently AI — Model Monitoring and Data Drift Detection
-- [ ] Model Retraining Pipeline
-
-*These are planned improvements, not yet completed project components.*
+- Developed an end-to-end regression pipeline using 15,000 records.
+- Compared multiple machine learning algorithms.
+- Selected Ridge Regression with alpha = 10.
+- Achieved an R² score of approximately 0.77.
+- Built interactive prediction applications.
+- Deployed the current Gradio application on Hugging Face Spaces.
+- Containerized the application using Docker.
+- Implemented MLflow experiment tracking and model registration.
+- Implemented DVC dataset versioning and retrieval.
+- Automated model validation using pytest.
+- Built a GitHub Actions CI/CD pipeline.
+- Published multi-platform Docker images.
 
 ---
 
-## 👨‍💻 Author
+# 🔮 12. Future Improvements
+
+- Collect more real production predictions.
+- Configure persistent production logging.
+- Implement data and prediction drift monitoring.
+- Automate model retraining when justified by monitoring results.
+- Add model performance monitoring over time.
+- Improve deployment and model artifact management.
+
+---
+
+# 👨‍💻 13. Author
 
 **Ravi Kiran Gandupalli**
 
 B.Tech — Computer Science and Engineering (Data Science)
 
-- GitHub: [raviguna901](https://github.com/raviguna901)
-- LinkedIn: [Ravi Kiran Gandupalli](https://www.linkedin.com/in/ravi-kiran-gandupalli-56482b291/)
+- GitHub: https://github.com/raviguna901
+- LinkedIn: https://www.linkedin.com/in/ravi-kiran-gandupalli-56482b291/
 
 ---
 
-## ⭐ Support
+### ⭐ If you find this project useful, consider giving the repository a star.
 
-If you find this project useful, consider giving the repository a star!
-
-**Built with Python, Machine Learning, and Streamlit.**
+**MindMetric — From Data to Deployment, with MLOps.**
