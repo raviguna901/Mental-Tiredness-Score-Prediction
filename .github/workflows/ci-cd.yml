@@ -1,59 +1,41 @@
-
-name: MindMetric CI/CD
+name: MindMetric CI-CD Pipeline
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches:
+      - main
+      - feature/mlops-upgrade
+
+  pull_request:
+    branches:
+      - main
 
 jobs:
-  build-and-push:
+  test:
+    name: CI - Install and Test
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Install DVC with compatible dependencies
+      - name: Install Dependencies
         run: |
-          pip install "dvc[gdrive]==3.67.1"
-          pip install "pyOpenSSL==24.2.1" "cryptography<44"
-          python -c "from OpenSSL import crypto; assert hasattr(crypto, 'sign'); print('OpenSSL compatibility OK')"
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Pull dataset from DVC
-        env:
-          GDRIVE_CREDENTIALS_DATA: ${{ secrets.GDRIVE_CREDENTIALS_DATA }}
-        run: dvc pull
+      - name: Run Pytest
+        run: python -m pytest -q
 
-      - name: Install application and test dependencies
-        run: pip install -r requirements.txt
+      - name: Validate Python Syntax
+        run: |
+          python -m compileall -q src
+          python -m compileall -q streamlit_app.py
 
-      - name: Validate Python application
-        run: python -m compileall -q app.py
-
-      - name: Run model tests
-        run: python -m pytest tests/test_model.py -v
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          platforms: linux/amd64,linux/arm64
-          tags: |
-            raviguna901/mindmetric-app:latest
-            raviguna901/mindmetric-app:${{ github.sha }}
+      - name: CI Success
+        run: echo "MindMetric CI checks passed"

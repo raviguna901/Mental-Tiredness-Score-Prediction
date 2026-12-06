@@ -1,0 +1,35 @@
+{
+    "evaluation_type": "held_out_benchmark",
+    "test_records": 3000,
+    "baseline_metrics": {
+        "MAE": 4.660557603216733,
+        "RMSE": 5.857741011770841,
+        "R2": 0.769747205281263
+    },
+    "current_metrics": {
+        "MAE": 4.660557603216733,
+        "RMSE": 5.857741011770841,
+        "R2": 0.769747205281263
+    },
+    "comparison": {
+        "MAE": {
+            "baseline": 4.660557603216733,
+            "current": 4.660557603216733,
+            "change": 0.0,
+            "degraded": false
+        },
+        "RMSE": {
+            "baseline": 5.857741011770841,
+            "current": 5.857741011770841,
+            "change": 0.0,
+            "degraded": false
+        },
+        "R2": {
+            "baseline": 0.769747205281263,
+            "current": 0.769747205281263,
+            "change": 0.0,
+            "degraded": false
+        }
+    },
+    "status": "HEALTHY"
+}

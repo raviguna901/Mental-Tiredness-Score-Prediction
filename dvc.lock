@@ -1,0 +1,96 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/mental_tiredness_score_prediction_dataset.csv
+      hash: md5
+      md5: d7355dae2519e4751c8e2fa523493c8f
+      size: 1348698
+    - path: src/prepare.py
+      hash: md5
+      md5: b51dc85cc48423fc9ded1904abdeee15
+      size: 1264
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.raw_path: data/mental_tiredness_score_prediction_dataset.csv
+        data.target: mental_tiredness_score
+        data.test_size: 0.2
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 9b5414c9e74812df6aa61905fd6ab972
+      size: 255262
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 15a5c6d96a709311f21a73549073e83a
+      size: 1020983
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3be10a2c97526df7b6fc593fd4df028c
+      size: 17317
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: d74a40023e72eda7ebf3f8b3a4d7a205
+      size: 69234
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 15a5c6d96a709311f21a73549073e83a
+      size: 1020983
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: d74a40023e72eda7ebf3f8b3a4d7a205
+      size: 69234
+    - path: src/train.py
+      hash: md5
+      md5: 043355bc422feb064cd9abc19ae22c40
+      size: 3319
+    params:
+      params.yaml:
+        model.alpha_values:
+        - 0.01
+        - 0.1
+        - 1
+        - 5
+        - 10
+        - 50
+        - 100
+        model.cv: 5
+        model.scoring: neg_root_mean_squared_error
+    outs:
+    - path: models/dvc_ridge_model.pkl
+      hash: md5
+      md5: b3de7bf4559391f0805b789b7245716b
+      size: 4601
+    - path: reports/train_metrics.json
+      hash: md5
+      md5: 823391f788aca52eda2d75a2f51b6ced
+      size: 64
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 9b5414c9e74812df6aa61905fd6ab972
+      size: 255262
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3be10a2c97526df7b6fc593fd4df028c
+      size: 17317
+    - path: models/dvc_ridge_model.pkl
+      hash: md5
+      md5: b3de7bf4559391f0805b789b7245716b
+      size: 4601
+    - path: src/evaluate.py
+      hash: md5
+      md5: d5a6dc1d79e6b8b23a82acf03891afa9
+      size: 1478
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 46bac7ff88ed6fb7b101982754a7e7e8
+      size: 92

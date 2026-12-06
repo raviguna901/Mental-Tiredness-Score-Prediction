@@ -1,0 +1,11 @@
+
+data:
+  raw_path: data/mental_tiredness_score_prediction_dataset.csv
+  target: mental_tiredness_score
+  test_size: 0.20
+  random_state: 42
+
+model:
+  alpha_values: [0.01, 0.1, 1, 5, 10, 50, 100]
+  cv: 5
+  scoring: neg_root_mean_squared_error
