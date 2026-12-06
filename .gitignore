@@ -31,3 +31,5 @@ mlflow.db
 # Python cache
 __pycache__/
 .ipynb_checkpoints/
+# Streamlit agent skills
+.agents/skills/developing-with-streamlit.agents/skills/developing-with-streamlit

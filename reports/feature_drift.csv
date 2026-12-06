@@ -1,0 +1,18 @@
+feature,feature_type,method,reference_count,production_count,statistic,p_value,adjusted_p_value,drift_detected,status,reason
+number_of_decisions_made,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+context_switch_count,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+notifications_received,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+screen_time_min,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+deep_work_min,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+task_complexity_avg,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+caffeine_mg,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+break_frequency,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+sleep_hours,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+deep_sleep_pct,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+hydration_l,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+noise_level_db,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+temperature_c,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+workload_score,numerical,KS test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+mood,categorical,Chi-square test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+work_type,categorical,Chi-square test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.
+work_environment,categorical,Chi-square test,15000,8,,,,,Not evaluated,At least 100 production records and 100 reference records are required.

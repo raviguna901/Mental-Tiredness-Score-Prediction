@@ -1,0 +1,460 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MindMetric | Drift Monitoring</title>
+
+        <style>
+            * { box-sizing: border-box; }
+
+            body {
+                margin: 0;
+                padding: 35px;
+                font-family: Arial, sans-serif;
+                background: #f3f5f9;
+                color: #172033;
+            }
+
+            .container {
+                max-width: 1250px;
+                margin: auto;
+            }
+
+            h1 { margin-bottom: 8px; }
+
+            .subtitle {
+                color: #64748b;
+                margin-bottom: 25px;
+            }
+
+            .banner {
+                padding: 16px;
+                border-radius: 10px;
+                margin-bottom: 25px;
+                font-weight: bold;
+            }
+
+            .danger {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+
+            .success {
+                background: #dcfce7;
+                color: #166534;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+                margin-bottom: 25px;
+            }
+
+            .card {
+                background: white;
+                padding: 22px;
+                border-radius: 12px;
+                box-shadow: 0 2px 10px #00000008;
+            }
+
+            .metric {
+                font-size: 30px;
+                font-weight: bold;
+                margin-top: 12px;
+            }
+
+            .muted {
+                color: #64748b;
+                font-size: 13px;
+            }
+
+            .section {
+                background: white;
+                padding: 25px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+                overflow-x: auto;
+            }
+
+            .progress {
+                height: 12px;
+                background: #e2e8f0;
+                border-radius: 20px;
+                overflow: hidden;
+                margin-top: 15px;
+            }
+
+            .progress-bar {
+                height: 100%;
+                width: 0.00%;
+                background: #dc5555;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+
+            th {
+                background: #172f55;
+                color: white;
+                padding: 13px;
+                text-align: left;
+            }
+
+            td {
+                padding: 12px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            tr:hover { background: #f8fafc; }
+
+            .footer {
+                text-align: center;
+                color: #64748b;
+                padding: 20px;
+                font-size: 13px;
+            }
+
+            @media(max-width: 800px) {
+                .grid { grid-template-columns: repeat(2, 1fr); }
+                body { padding: 15px; }
+            }
+
+            @media(max-width: 450px) {
+                .grid { grid-template-columns: 1fr; }
+            }
+        </style>
+    </head>
+
+    <body>
+    <div class="container">
+
+        <h1>MindMetric</h1>
+        <p class="subtitle">
+            Statistical Data Drift Monitoring Dashboard
+        </p>
+
+        <div class="banner success">
+            Overall Status: Insufficient data - not evaluated
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="muted">Reference Records</div>
+                <div class="metric">15,000</div>
+            </div>
+
+            <div class="card">
+                <div class="muted">Current Records</div>
+                <div class="metric">8</div>
+            </div>
+
+            <div class="card">
+                <div class="muted">Features Tested</div>
+                <div class="metric">0/17</div>
+            </div>
+
+            <div class="card">
+                <div class="muted">Drifted Features</div>
+                <div class="metric">0</div>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Drift Overview</h2>
+
+            <h3>0.0% of tested features flagged</h3>
+
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+
+            <p class="muted">
+                Significance level: 0.05
+                | Correction: Benjamini-Hochberg
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Feature-Level Analysis</h2>
+            <table class="dataframe drift-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>feature_type</th>
+      <th>method</th>
+      <th>reference_count</th>
+      <th>production_count</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>adjusted_p_value</th>
+      <th>drift_detected</th>
+      <th>status</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>number_of_decisions_made</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>context_switch_count</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>notifications_received</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>screen_time_min</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>deep_work_min</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>task_complexity_avg</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>caffeine_mg</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>break_frequency</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>sleep_hours</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>deep_sleep_pct</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>hydration_l</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>noise_level_db</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>temperature_c</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>workload_score</td>
+      <td>numerical</td>
+      <td>KS test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>mood</td>
+      <td>categorical</td>
+      <td>Chi-square test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>work_type</td>
+      <td>categorical</td>
+      <td>Chi-square test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+    <tr>
+      <td>work_environment</td>
+      <td>categorical</td>
+      <td>Chi-square test</td>
+      <td>15000</td>
+      <td>8</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>Not evaluated</td>
+      <td>At least 100 production records and 100 reference records are required.</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+
+        <div class="section">
+            <h2>Interpretation</h2>
+            <p>
+                Numerical features were evaluated using the
+                Kolmogorov-Smirnov test.
+            </p>
+            <p>
+                Categorical features were evaluated using the
+                Chi-square test.
+            </p>
+            <p>
+                Benjamini-Hochberg correction was applied to
+                control the false discovery rate.
+            </p>
+            <p>
+                This report measures feature distribution changes.
+                It does not establish model performance degradation.
+            </p>
+            <strong>Data source: Statistical drift experiment.
+            Synthetic records must not be represented as genuine
+            production observations.</strong>
+        </div>
+
+        <div class="footer">
+            MindMetric | Data Drift Monitoring
+        </div>
+
+    </div>
+    </body>
+    </html>
+    

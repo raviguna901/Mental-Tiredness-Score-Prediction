@@ -1,0 +1,6 @@
+{
+    "timestamp": "2026-12-06T22:36:30.213583",
+    "drift_status": "NOT_EVALUATED",
+    "decision": "MONITORING_INSUFFICIENT_DATA",
+    "retraining_triggered": false
+}

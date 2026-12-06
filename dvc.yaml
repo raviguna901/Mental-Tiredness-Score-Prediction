@@ -1,0 +1,43 @@
+
+stages:
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - src/prepare.py
+      - data/mental_tiredness_score_prediction_dataset.csv
+    params:
+      - data.raw_path
+      - data.target
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+    params:
+      - model.alpha_values
+      - model.cv
+      - model.scoring
+    outs:
+      - models/dvc_ridge_model.pkl
+    metrics:
+      - reports/train_metrics.json
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - models/dvc_ridge_model.pkl
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+    metrics:
+      - reports/metrics.json

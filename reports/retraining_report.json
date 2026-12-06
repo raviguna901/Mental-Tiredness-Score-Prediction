@@ -1,0 +1,15 @@
+{
+    "best_alpha": 5.0,
+    "production_metrics": {
+        "MAE": 4.660557603216733,
+        "RMSE": 5.857741011770841,
+        "R2": 0.769747205281263
+    },
+    "candidate_metrics": {
+        "MAE": 4.660557603216733,
+        "RMSE": 5.857741011770841,
+        "R2": 0.769747205281263
+    },
+    "candidate_promoted": false,
+    "decision": "PRODUCTION_MODEL_RETAINED"
+}
