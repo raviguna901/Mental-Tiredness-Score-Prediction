@@ -1,0 +1,169 @@
+{
+    "report_id": 76,
+    "batch_id": "BATCH_076",
+    "report_type": "SIMULATED",
+    "reference_records": 15000,
+    "current_records": 500,
+    "features_tested": 17,
+    "drifted_features_count": 2,
+    "drifted_features": [
+        "caffeine_mg",
+        "work_type"
+    ],
+    "overall_status": "DRIFT DETECTED",
+    "results": [
+        {
+            "feature": "number_of_decisions_made",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.05500000000000005,
+            "p_value": 0.1030537864550588,
+            "effect_size": 0.05500000000000005,
+            "drift_detected": false
+        },
+        {
+            "feature": "context_switch_count",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.020199999999999996,
+            "p_value": 0.986879075757261,
+            "effect_size": 0.020199999999999996,
+            "drift_detected": false
+        },
+        {
+            "feature": "notifications_received",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.03080000000000005,
+            "p_value": 0.7360428205170815,
+            "effect_size": 0.03080000000000005,
+            "drift_detected": false
+        },
+        {
+            "feature": "screen_time_min",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.04086666666666672,
+            "p_value": 0.38373610861507024,
+            "effect_size": 0.04086666666666672,
+            "drift_detected": false
+        },
+        {
+            "feature": "deep_work_min",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.038066666666666665,
+            "p_value": 0.4730493027905559,
+            "effect_size": 0.038066666666666665,
+            "drift_detected": false
+        },
+        {
+            "feature": "task_complexity_avg",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.0252,
+            "p_value": 0.9105436736408672,
+            "effect_size": 0.0252,
+            "drift_detected": false
+        },
+        {
+            "feature": "caffeine_mg",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.23586666666666667,
+            "p_value": 3.6024179093289315e-24,
+            "effect_size": 0.23586666666666667,
+            "drift_detected": true
+        },
+        {
+            "feature": "break_frequency",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.010600000000000054,
+            "p_value": 0.9999999945988218,
+            "effect_size": 0.010600000000000054,
+            "drift_detected": false
+        },
+        {
+            "feature": "sleep_hours",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.03573333333333334,
+            "p_value": 0.5546266423459356,
+            "effect_size": 0.03573333333333334,
+            "drift_detected": false
+        },
+        {
+            "feature": "deep_sleep_pct",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.055400000000000005,
+            "p_value": 0.09871281680398292,
+            "effect_size": 0.055400000000000005,
+            "drift_detected": false
+        },
+        {
+            "feature": "hydration_l",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.04473333333333332,
+            "p_value": 0.2790367246605955,
+            "effect_size": 0.04473333333333332,
+            "drift_detected": false
+        },
+        {
+            "feature": "noise_level_db",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.036933333333333374,
+            "p_value": 0.5119896232585179,
+            "effect_size": 0.036933333333333374,
+            "drift_detected": false
+        },
+        {
+            "feature": "temperature_c",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.033866666666666656,
+            "p_value": 0.622971092325899,
+            "effect_size": 0.033866666666666656,
+            "drift_detected": false
+        },
+        {
+            "feature": "workload_score",
+            "feature_type": "numerical",
+            "method": "KS Test",
+            "statistic": 0.04866666666666669,
+            "p_value": 0.19533395934478393,
+            "effect_size": 0.04866666666666669,
+            "drift_detected": false
+        },
+        {
+            "feature": "mood",
+            "feature_type": "categorical",
+            "method": "Chi-square Test",
+            "statistic": 2.785493463483303,
+            "p_value": 0.2483921003054175,
+            "effect_size": 0.01340556808600815,
+            "drift_detected": false
+        },
+        {
+            "feature": "work_type",
+            "feature_type": "categorical",
+            "method": "Chi-square Test",
+            "statistic": 82.71781350040243,
+            "p_value": 8.015910606831759e-18,
+            "effect_size": 0.07305226299751584,
+            "drift_detected": true
+        },
+        {
+            "feature": "work_environment",
+            "feature_type": "categorical",
+            "method": "Chi-square Test",
+            "statistic": 2.16718849068156,
+            "p_value": 0.3383771269327541,
+            "effect_size": 0.011824492052601504,
+            "drift_detected": false
+        }
+    ]
+}

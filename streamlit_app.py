@@ -22,6 +22,9 @@ DRIFT_CSV_PATH = REPORT_DIR / "feature_drift.csv"
 PERFORMANCE_PATH = REPORT_DIR / "performance_report.json"
 PERFORMANCE_ALERT_PATH = REPORT_DIR / "performance_alerts.json"
 DRIFT_ALERT_PATH = REPORT_DIR / "drift_alerts.json"
+LEADERBOARD_PATH = REPORT_DIR / "model_leaderboard.csv"
+CHAMPION_INFO_PATH = REPORT_DIR / "champion_model_info.json"
+CHAMPION_MODEL_PATH = BASE_DIR / "models" / "champion_model.pkl"
 
 TARGET = "mental_tiredness_score"
 
@@ -79,187 +82,183 @@ st.set_page_config(
 # VISUAL DESIGN
 # =========================================================
 
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+st.markdown("""
+<style>
 
-    :root {
-        --bg: #080d18;
-        --panel: #111c2e;
-        --panel-2: #16243a;
-        --border: rgba(148, 170, 205, .16);
-        --muted: #91a4bf;
-        --text: #edf4ff;
-        --blue: #56b4ff;
-        --cyan: #62e0d2;
-    }
+/* Main application background */
+.stApp {
+    background-color: #F5F7FA;
+    color: #1E293B;
+}
 
-    html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
-    }
+/* Main content */
+section[data-testid="stMain"] {
+    background-color: #F5F7FA;
+}
 
-    .stApp {
-        background:
-            radial-gradient(circle at 12% 0%, rgba(28, 100, 170, .22), transparent 32%),
-            radial-gradient(circle at 95% 10%, rgba(42, 180, 170, .10), transparent 26%),
-            linear-gradient(145deg, #080d18 0%, #0b1424 55%, #0a1220 100%);
-        color: var(--text);
-    }
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #EDF1F7;
+    border-right: 1px solid #D8E0EA;
+}
 
-    [data-testid="stSidebar"] {
-        background: rgba(8, 16, 29, .97);
-        border-right: 1px solid var(--border);
-    }
+section[data-testid="stSidebar"] * {
+    color: #334155 !important;
+}
 
-    [data-testid="stSidebar"] * { color: #dce8fa; }
+/* Main headings */
+h1, h2, h3, h4 {
+    color: #1E293B !important;
+    font-weight: 650 !important;
+}
 
-    .main .block-container {
-        max-width: 1450px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
+/* General text */
+p, label, span, div {
+    color: inherit;
+}
 
-    .brand-lockup {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 8px 0 18px 0;
-    }
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+}
 
-    .brand-mark {
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #167bd6, #36c6c2);
-        box-shadow: 0 8px 28px rgba(30, 145, 210, .25);
-        font-size: 23px;
-    }
+[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+}
 
-    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
-    .brand-sub { color: #8ea5c3; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+[data-testid="stMetricValue"] {
+    color: #285580 !important;
+    font-weight: 700 !important;
+}
 
-    .eyebrow {
-        color: #69c7ff;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-    }
+[data-testid="stMetricDelta"] {
+    color: #15803D !important;
+}
 
-    .hero {
-        padding: 30px 32px;
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        background:
-            radial-gradient(circle at 85% 20%, rgba(49, 165, 218, .19), transparent 30%),
-            linear-gradient(120deg, rgba(21, 42, 69, .96), rgba(15, 29, 49, .92));
-        margin-bottom: 24px;
-        box-shadow: 0 18px 55px rgba(0,0,0,.16);
-    }
+/* Cards and containers */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
 
-    .hero h1 {
-        color: #f4f8ff;
-        font-size: clamp(30px, 4vw, 44px);
-        line-height: 1.12;
-        letter-spacing: -1.5px;
-        margin: 0 0 10px 0;
-        font-weight: 800;
-    }
+/* Dataframes and tables */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+}
 
-    .hero p { color: #a9bdd7; font-size: 15px; margin: 0; max-width: 760px; }
+[data-testid="stDataFrame"] * {
+    color: #1E293B !important;
+}
 
-    div[data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(23, 41, 65, .96), rgba(16, 30, 49, .96));
-        border: 1px solid var(--border);
-        padding: 18px 20px;
-        border-radius: 17px;
-        min-height: 112px;
-    }
+/* Success alerts */
+div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {
+    background-color: #E8F5E9 !important;
+    border: 1px solid #B7DFC0 !important;
+    border-radius: 10px;
+}
 
-    div[data-testid="stMetricLabel"] { color: #9fb4d0; font-weight: 600; }
-    div[data-testid="stMetricValue"] { color: #78caff; font-weight: 800; }
-    div[data-testid="stMetricDelta"] { font-size: 12px; }
+div[data-testid="stAlert"] {
+    background-color: #F0F4F8 !important;
+    border: 1px solid #D8E0EA !important;
+    border-radius: 10px;
+}
 
-    .section-kicker {
-        color: #70c7f8;
-        font-size: 11px;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-        font-weight: 800;
-        margin: 4px 0 8px 0;
-    }
+div[data-testid="stAlert"] p {
+    color: #334155 !important;
+}
 
-    .info-card {
-        border: 1px solid var(--border);
-        border-radius: 17px;
-        background: rgba(18, 32, 52, .88);
-        padding: 18px 20px;
-        min-height: 118px;
-    }
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"],
+.stTextArea textarea {
+    background-color: #FFFFFF !important;
+    color: #1E293B !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+}
 
-    .info-card .card-label {
-        color: #94aac7;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 700;
-    }
+/* Buttons */
+.stButton > button {
+    background-color: #E8EEF7 !important;
+    color: #234A73 !important;
+    border: 1px solid #C7D6E8 !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+}
 
-    .info-card .card-value {
-        color: #f1f7ff;
-        font-size: 25px;
-        font-weight: 800;
-        margin-top: 8px;
-    }
+.stButton > button:hover {
+    background-color: #D9E5F3 !important;
+    border-color: #94B4D5 !important;
+}
 
-    .info-card .card-note { color: #91a5bf; font-size: 12px; margin-top: 4px; }
+/* Primary buttons */
+.stButton > button[kind="primary"] {
+    background-color: #315F8C !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
 
-    .stButton > button, .stFormSubmitButton > button {
-        border: 0;
-        border-radius: 11px;
-        color: white;
-        font-weight: 700;
-        background: linear-gradient(90deg, #1479d2, #20a6c9);
-        padding: .65rem 1.1rem;
-        box-shadow: 0 7px 22px rgba(25, 137, 205, .18);
-    }
+/* Tabs */
+button[data-baseweb="tab"] {
+    color: #475569 !important;
+    background-color: transparent !important;
+}
 
-    .stButton > button:hover, .stFormSubmitButton > button:hover {
-        border: 0;
-        color: white;
-        filter: brightness(1.12);
-    }
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #234A73 !important;
+    border-bottom: 3px solid #477EAF !important;
+    font-weight: 700 !important;
+}
 
-    .stTabs [data-baseweb="tab-list"] { gap: 8px; }
-    .stTabs [data-baseweb="tab"] {
-        background: rgba(20, 37, 59, .8);
-        border-radius: 10px 10px 0 0;
-        padding: 10px 16px;
-    }
+/* Radio buttons */
+.stRadio label {
+    color: #334155 !important;
+}
 
-    div[data-testid="stDataFrame"], div[data-testid="stTable"] {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-    }
+/* Dividers */
+hr {
+    border-color: #D5DEE8 !important;
+}
 
-    hr { border-color: var(--border); }
+/* Captions */
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #64748B !important;
+}
 
-    .footer {
-        color: #7187a4;
-        text-align: center;
-        font-size: 12px;
-        padding: 18px 0 4px 0;
-    }
+/* Expander */
+[data-testid="stExpander"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+}
 
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+[data-testid="stExpander"] summary {
+    color: #334155 !important;
+}
+
+/* Remove dark chart/table containers */
+iframe {
+    background-color: #FFFFFF;
+}
+
+/* App spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 
 # =========================================================
@@ -434,17 +433,26 @@ with st.sidebar:
     )
     st.divider()
 
-    page = st.radio(
-        "WORKSPACE",
+    selected_section = st.radio(
+        "DASHBOARD",
         [
-            "Dashboard",
-            "Prediction History",
-            "Model Monitoring",
-            "About Model",
+            "🔮 Prediction",
+            "🏆 Models, Ranking & Status",
+            "📊 Data Drifting",
         ],
-        label_visibility="visible",
+        horizontal=True,
+        label_visibility="collapsed",
+        key="mindmetric_main_navigation",
     )
+    page = {
+        "🔮 Prediction": "Dashboard",
+        "🏆 Models, Ranking & Status": "About Model",
+        "📊 Data Drifting": "Model Monitoring",
+    }[selected_section]
 
+    st.divider()
+    st.markdown("**Project workflow**")
+    st.caption("1. Enter work and lifestyle signals\n\n2. Generate a regression estimate\n\n3. Review prediction history\n\n4. Monitor model and input data")
     st.divider()
     st.markdown("**MODEL SNAPSHOT**")
     st.write("Algorithm · Ridge Regression")
@@ -460,9 +468,9 @@ with st.sidebar:
 if page == "Dashboard":
     page_hero(
         "INTELLIGENCE / PREDICTION",
-        "Understand your mental load.",
-        "Explore how daily activity, sleep, workload and environment relate "
-        "to an estimated mental tiredness score.",
+        "MindMetric — Mental Tiredness Prediction",
+        "Estimate a mental tiredness score from work patterns, sleep, lifestyle and environmental signals. "
+        "Explore model performance and monitor changes in incoming data.",
     )
 
     log_count = 0
@@ -740,6 +748,61 @@ elif page == "Model Monitoring":
     )
 
     st.divider()
+    st.subheader("📊 Data Drift Reports — 100 Simulated Batches")
+
+    summary_path = REPORT_DIR / "drift_summary_100.csv"
+    reports_path = REPORT_DIR / "drift_reports"
+
+    if summary_path.exists():
+        summary = pd.read_csv(summary_path)
+
+        m1, m2 = st.columns(2)
+        m1.metric("Total Reports", len(summary))
+        m2.metric(
+            "Batches With Drift",
+            int((summary["status"] == "DRIFT DETECTED").sum()),
+        )
+
+        st.dataframe(
+            summary,
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        selected_report = st.selectbox(
+            "Select Drift Report",
+            summary["batch_id"].tolist(),
+        )
+
+        report_id = int(selected_report.split("_")[1])
+        report_file = reports_path / f"drift_report_{report_id:03d}.json"
+
+        with report_file.open("r", encoding="utf-8") as f:
+            report = json.load(f)
+
+        st.markdown(f"### {report['batch_id']}")
+
+        st.write("Report Type:", report["report_type"])
+        st.write("Overall Status:", report["overall_status"])
+        st.write("Features Tested:", report["features_tested"])
+        st.write("Drifted Features:", report["drifted_features_count"])
+
+        st.dataframe(
+            pd.DataFrame(report["results"]),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        st.download_button(
+            "Download Selected Report",
+            data=json.dumps(report, indent=4),
+            file_name=f"{report['batch_id']}.json",
+            mime="application/json",
+        )
+    else:
+        st.warning("Run python -m src.generate_100_drift_reports first.")
+
+    st.divider()
 
     # Performance monitoring
     st.markdown('<div class="section-kicker">02 / Model quality</div>', unsafe_allow_html=True)
@@ -964,10 +1027,100 @@ elif page == "About Model":
         "by this application.",
     )
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Algorithm", "Ridge Regression")
-    c2.metric("Input features", len(ALL_FEATURES))
-    c3.metric("Dataset records", f"{len(df):,}")
+    st.subheader("🏆 Models, Ranking & Status")
+
+    if not LEADERBOARD_PATH.exists() or not CHAMPION_INFO_PATH.exists():
+        st.warning("Model leaderboard is not available. Run python -m src.model_leaderboard first.")
+    else:
+        leaderboard = pd.read_csv(LEADERBOARD_PATH)
+
+        with CHAMPION_INFO_PATH.open("r", encoding="utf-8") as f:
+            champion_info = json.load(f)
+
+        champion_name = champion_info["champion_model"]
+
+        # Champion overview
+        st.success(f"🏆 Champion Model: {champion_name}")
+
+        c1, c2, c3, c4 = st.columns(4)
+
+        c1.metric("Models Evaluated", len(leaderboard))
+        c2.metric("Champion CV RMSE", f"{champion_info['cv_rmse']:.3f}")
+        c3.metric("Champion MAE", f"{champion_info['test_mae']:.3f}")
+        c4.metric("Champion R²", f"{champion_info['test_r2']:.3f}")
+
+        st.markdown("### Model Leaderboard")
+
+        st.dataframe(
+            leaderboard.style.format({
+                "CV_RMSE": "{:.3f}",
+                "Test_MAE": "{:.3f}",
+                "Test_RMSE": "{:.3f}",
+                "Test_R2": "{:.3f}",
+            }),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        st.markdown("### Model Ranking")
+
+        st.bar_chart(
+            leaderboard.set_index("Model")["CV_RMSE"],
+            horizontal=True,
+        )
+
+        st.markdown("### Champion vs Current Model")
+
+        current_model_name = "Ridge Regression (Existing)"
+        current_metrics = {
+            "MAE": 4.6606,
+            "RMSE": 5.8577,
+            "R²": 0.7697,
+        }
+
+        champion_metrics = {
+            "MAE": champion_info["test_mae"],
+            "RMSE": champion_info["test_rmse"],
+            "R²": champion_info["test_r2"],
+        }
+
+        comparison = pd.DataFrame([
+            {
+                "Model": current_model_name,
+                **current_metrics,
+            },
+            {
+                "Model": champion_name,
+                **champion_metrics,
+            },
+        ])
+
+        st.dataframe(
+            comparison.style.format({
+                "MAE": "{:.4f}",
+                "RMSE": "{:.4f}",
+                "R²": "{:.4f}",
+            }),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        st.markdown("### Deployment Status")
+
+        c1, c2 = st.columns(2)
+
+        c1.metric("Current Production Model", "Ridge Regression")
+        c2.metric("Champion Candidate", champion_name)
+
+        st.info(
+            "Champion model is evaluated and saved, but is not automatically deployed. "
+            "Review its performance before replacing the current production model."
+        )
+
+        if CHAMPION_MODEL_PATH.exists():
+            st.success("Champion model artifact exists and is ready for deployment.")
+
+    st.divider()
 
     st.subheader("How a prediction is generated")
     st.markdown(
@@ -977,17 +1130,6 @@ elif page == "About Model":
         3. Ridge Regression generates the estimated mental tiredness score.
         4. The application appends the input and prediction to the local CSV log.
         """
-    )
-
-    st.subheader("Model evaluation")
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Test MAE", "4.66")
-    m2.metric("Test RMSE", "5.86")
-    m3.metric("Test R²", "0.7697")
-
-    st.caption(
-        "These are the previously recorded held-out evaluation metrics. "
-        "They describe benchmark performance, not live production performance."
     )
 
     st.subheader("Input features")

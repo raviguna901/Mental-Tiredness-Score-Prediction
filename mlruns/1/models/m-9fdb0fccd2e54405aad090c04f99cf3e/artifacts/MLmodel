@@ -1,0 +1,23 @@
+artifact_path: /Users/raviguna/Desktop/Mental-Tiredness-Score-Prediction/mlruns/1/models/m-9fdb0fccd2e54405aad090c04f99cf3e/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.15.2
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-9fdb0fccd2e54405aad090c04f99cf3e
+model_size_bytes: 121391
+model_uuid: m-9fdb0fccd2e54405aad090c04f99cf3e
+prompts: null
+run_id: acd253e93d7248d99bff8b7e40fedbe4
+utc_time_created: '2026-12-06 17:05:02.416488'

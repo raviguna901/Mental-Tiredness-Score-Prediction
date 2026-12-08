@@ -3,8 +3,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "model.pkl"
-
+MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "mental_tiredness_model.pkl"
 
 def sample_input():
     return pd.DataFrame([{
@@ -35,7 +34,7 @@ def test_model_file_exists():
 def test_model_loads():
     model = joblib.load(MODEL_PATH)
     assert "preprocessor" in model.named_steps
-    assert "ridge" in model.named_steps
+    assert "model" in model.named_steps
 
 
 def test_model_has_17_features():

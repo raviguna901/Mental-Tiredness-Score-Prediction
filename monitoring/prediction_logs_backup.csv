@@ -1,8 +1,0 @@
-number_of_decisions_made,context_switch_count,notifications_received,screen_time_min,deep_work_min,task_complexity_avg,caffeine_mg,sleep_hours,deep_sleep_pct,hydration_l,break_frequency,noise_level_db,temperature_c,workload_score,mood,work_type,work_environment,predicted_mental_tiredness_score,timestamp
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,6.9,18.98,1.89,4.0,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-11-28T17:29:32.508522
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,6.9,18.98,1.89,4.0,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.761370949116515,2026-11-28T20:23:27.973201
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,4.0,6.9,18.98,1.89,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-12-03T01:23:58.869090
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,4.0,6.9,18.98,1.89,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-12-03T01:25:49.817518
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,6.9,18.98,1.89,4.0,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-12-03T01:31:31.007349
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,6.9,18.98,1.89,4.0,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-12-03T01:33:19.694931
-120.0,8.0,65.0,302.0,94.8,5.5,129.0,6.9,18.98,1.89,4.0,47.9,23.0,5.7,Happy,Manual,Moderate Noise,19.74815764278226,2026-12-03T02:33:26.117693

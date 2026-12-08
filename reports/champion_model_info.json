@@ -1,0 +1,10 @@
+{
+    "champion_model": "Ridge Regression",
+    "selection_metric": "5-fold CV RMSE",
+    "cv_rmse": 5.968004198404666,
+    "test_mae": 4.660557603216733,
+    "test_rmse": 5.857741011770841,
+    "test_r2": 0.769747205281263,
+    "model_path": "models/champion_model.pkl",
+    "status": "Evaluated - Not Deployed"
+}
