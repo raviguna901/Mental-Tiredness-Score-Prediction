@@ -1,13 +1,13 @@
 schema: '2.0'
 stages:
   prepare:
-    cmd: python -m src.prepare
+    cmd: python -m src.data.prepare
     deps:
     - path: data/mental_tiredness_score_prediction_dataset.csv
       hash: md5
       md5: d7355dae2519e4751c8e2fa523493c8f
       size: 1348698
-    - path: src/prepare.py
+    - path: src/data/prepare.py
       hash: md5
       md5: b51dc85cc48423fc9ded1904abdeee15
       size: 1264
@@ -71,7 +71,7 @@ stages:
       md5: 823391f788aca52eda2d75a2f51b6ced
       size: 64
   evaluate:
-    cmd: python -m src.evaluate
+    cmd: python -m src.training.evaluate
     deps:
     - path: data/processed/X_test.csv
       hash: md5
@@ -85,7 +85,7 @@ stages:
       hash: md5
       md5: b3de7bf4559391f0805b789b7245716b
       size: 4601
-    - path: src/evaluate.py
+    - path: src/training/evaluate.py
       hash: md5
       md5: d5a6dc1d79e6b8b23a82acf03891afa9
       size: 1478
