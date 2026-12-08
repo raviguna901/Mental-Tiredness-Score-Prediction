@@ -1,10 +1,8 @@
-
 stages:
-
   prepare:
-    cmd: python -m src.prepare
+    cmd: python -m src.data.prepare
     deps:
-      - src/prepare.py
+      - src/data/prepare.py
       - data/mental_tiredness_score_prediction_dataset.csv
     params:
       - data.raw_path
@@ -33,9 +31,9 @@ stages:
       - reports/train_metrics.json
 
   evaluate:
-    cmd: python -m src.evaluate
+    cmd: python -m src.training.evaluate
     deps:
-      - src/evaluate.py
+      - src/training/evaluate.py
       - models/dvc_ridge_model.pkl
       - data/processed/X_test.csv
       - data/processed/y_test.csv

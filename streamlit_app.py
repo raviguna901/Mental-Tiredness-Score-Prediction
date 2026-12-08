@@ -800,7 +800,7 @@ elif page == "Model Monitoring":
             mime="application/json",
         )
     else:
-        st.warning("Run python -m src.generate_100_drift_reports first.")
+        st.warning("Run python -m src.simulation.generate_100_drift_reports first.")
 
     st.divider()
 
@@ -1030,7 +1030,7 @@ elif page == "About Model":
     st.subheader("🏆 Models, Ranking & Status")
 
     if not LEADERBOARD_PATH.exists() or not CHAMPION_INFO_PATH.exists():
-        st.warning("Model leaderboard is not available. Run python -m src.model_leaderboard first.")
+        st.warning("Model leaderboard is not available. Run python -m src.training.model_leaderboard first.")
     else:
         leaderboard = pd.read_csv(LEADERBOARD_PATH)
 

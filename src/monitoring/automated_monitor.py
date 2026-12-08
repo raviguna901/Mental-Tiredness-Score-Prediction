@@ -81,7 +81,7 @@ def run_drift_monitoring():
         return None
 
     result = subprocess.run(
-        [sys.executable, "-m", "src.monitor_drift"],
+        [sys.executable, "-m", "src.monitoring.monitor_drift"],
         cwd=BASE_DIR,
         capture_output=True,
         text=True
